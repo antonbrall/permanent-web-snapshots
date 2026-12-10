@@ -35,3 +35,18 @@ defaults:
       path: "snapshots"
     values:
       snapshot: true
+
+# Keep repo/tooling files out of the published site.
+exclude:
+  - README.md
+  - LICENSE
+  - netlify.toml
+  - package.json
+  - bun.lock
+  - bun.lockb
+  - postcss.config.cjs
+  - tailwind.config.cjs
+  - tsconfig.json
+  - singlefile-settings*.json
+  - node_modules/
+  - vendor/

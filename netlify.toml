@@ -1,0 +1,14 @@
+# Netlify build settings. These override whatever is set in the Netlify UI.
+# Runtime versions come from .ruby-version (Ruby) and .nvmrc (Node);
+# Netlify's Ubuntu 24.04 "Noble" image installs them automatically.
+# Dependencies are installed automatically from Gemfile.lock and bun.lock.
+
+[build]
+  command = "bun run build-css && bundle exec jekyll build"
+  publish = "_site"
+
+[build.environment]
+  JEKYLL_ENV = "production"
+  # Snapshot filenames contain non-ASCII characters; Jekyll needs a UTF-8 locale.
+  LANG = "C.UTF-8"
+  LC_ALL = "C.UTF-8"
